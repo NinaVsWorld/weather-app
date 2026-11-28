@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+    <div class="header">
+        <form novalidate>
+            <input type="search">
+            <button>Search</button>
+        </form>
+    </div>
+    <div class="body">
+        <div class="location">
+            <!--svg for location icon-->
+            <p class="address"></p>
+        </div>
+        <div class="temperature-section">
+            <div class="temperature-info">
+                <!--dynamic import of icon-->
+                <div class="temp-des">
+                    <p class="temp-value"></p>
+                    <p class="condition"></p>
+                </div>
+            </div>
+            <div class="minmax-temp">
+                <p class="maxtemp"></p>
+                <p class="mintemp"></p>
+            </div>
+        </div>
+        <div class="description">
+            <p class="description-text"></p>
+        </div>
+        <div class="extra-info">
+            <div class="uv">
+                <!--uv icon-->
+                <p class="uv-index"></p>
+            </div>
+            <div class="humidity">
+                <!--humidity icon-->
+                <p class="humidity-pc"></p>
+            </div>
+        </div>
+    </div>
+    <div class="forcast">
+            <p>Forcast</p>
+
+            <!--style this div to be invisible (clone node)-->
+            <div class="day">
+                <p class="current-day"></p>
+                <!--dynamic weather icon-->
+                <p class="day-temp-value"></p>
+            </div>
+            
+            <div class="week">
+                <!--clone node-->
+            </div>
+        </div>
+</body>
+</html>

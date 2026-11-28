@@ -1,5 +1,7 @@
 class WeatherObject {
-    constructor(address, currentTemp, maxTemp, minTemp, uvIndex, condition, description) {
+    constructor(address, currentTemp, maxTemp, 
+        minTemp, uvIndex, condition, 
+        description, humidity, icon) {
         this.address = address
         this.currentTemp = currentTemp
         this.maxTemp = maxTemp
@@ -7,5 +9,7 @@ class WeatherObject {
         this.uvIndex = uvIndex
         this.condition = condition
         this.description = description
+        this.humidity = humidity
+        this.humidity = icon
     }
 }

@@ -6,6 +6,6 @@ class WeatherObject {
         this.minTemp = minTemp
         this.uvIndex = uvIndex
         this.condition = condition
-        this.description = condition
+        this.description = description
     }
 }

@@ -1,29 +1,36 @@
+import { WeatherObject } from "./weather.js"
+
 // get weather data when given location string
-export async function getWeather(location) {
-    try {
-        const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity`)
-
-        if (!response.ok) {
-            throw new Error(`Error: ${response.status}`)
-        }
-
-        const weatherData = await response.json()
-
-        // console log testing
-        console.log(weatherData)
-        console.log(getAddress(weatherData))
-        console.log(getCurrentCondition(weatherData))
-        console.log(getDescription(weatherData))
-        console.log(getTemp(weatherData))
-        console.log(getUV(weatherData))
-        console.log(getMinTemp(weatherData))
-        console.log(getMaxTemp(weatherData))
-        console.log(getHumidity(weatherData))
-        console.log(getIcon(weatherData))
-    } catch(error) {
-        console.error(error.message)
-        // function to display error in the DOM
+async function getWeather(location) {
+    const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity`)
+    if (!response.ok) {
+        throw new Error(`Error: ${response.status}`)
     }
+    return await response.json()
+}
+
+// this is used to set the current weather object
+export async function loadWeatherData(location) {
+    try {
+        const weatherData = await getWeather(location)
+        return setCurrentWeather(weatherData)
+    } catch (error) {
+        console.error(`Error: ${error.message}`)
+    }
+}
+
+const setCurrentWeather = (response) => {
+    const address = getAddress(response)
+    const currentTemp = getTemp(response)
+    const maxTemp = getMaxTemp(response)
+    const minTemp = getMinTemp(response)
+    const uvIndex = getUV(response)
+    const condition = getCurrentCondition(response)
+    const description = getDescription(response)
+    const humidity = getHumidity(response)
+    const icon = getIcon(response)
+
+    return new WeatherObject(address, currentTemp, maxTemp, minTemp, uvIndex, condition, description, humidity, icon)
 }
 
 const getAddress = (response) => {

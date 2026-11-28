@@ -1,4 +1,4 @@
-class WeatherObject {
+export class WeatherObject {
     constructor(address, currentTemp, maxTemp, 
         minTemp, uvIndex, condition, 
         description, humidity, icon) {
@@ -10,6 +10,6 @@ class WeatherObject {
         this.condition = condition
         this.description = description
         this.humidity = humidity
-        this.humidity = icon
+        this.icon = icon
     }
 }

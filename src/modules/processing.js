@@ -1,7 +1,7 @@
 import { WeatherObject } from "./weather.js";
 
 // get weather data when given location string
-async function getWeather(location) {
+const getWeather = async (location) => {
   const response = await fetch(
     `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity`,
   );
@@ -12,7 +12,7 @@ async function getWeather(location) {
 }
 
 // get all weather data to reduce API calls
-export async function loadAllData(location) {
+export const loadAllData = async (location) => {
   try {
     const weatherData = await getWeather(location);
     const currentWeather = setCurrentWeather(weatherData);

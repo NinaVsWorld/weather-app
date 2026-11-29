@@ -1,3 +1,4 @@
+import "./styles.css";
 import { loadAllData } from "./modules/processing.js";
 
 let location = "Ho chi minh city";

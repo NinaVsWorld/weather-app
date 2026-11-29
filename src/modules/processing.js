@@ -9,7 +9,7 @@ const getWeather = async (location) => {
     throw new Error(`Error: ${response.status}`);
   }
   return await response.json();
-}
+};
 
 // get all weather data to reduce API calls
 export const loadAllData = async (location) => {
@@ -22,7 +22,7 @@ export const loadAllData = async (location) => {
     console.error(`Error returning weather data: `, error);
     return undefined;
   }
-}
+};
 
 const setCurrentWeather = (response) => {
   return new WeatherObject({
@@ -35,6 +35,7 @@ const setCurrentWeather = (response) => {
     description: getDescription(response),
     humidity: getHumidity(response),
     icon: getIcon(response),
+    feelsLike: getFeelsLike(response)
   });
 };
 
@@ -96,3 +97,7 @@ const getHumidity = (response) => {
 const getIcon = (response) => {
   return response.currentConditions.icon;
 };
+
+const getFeelsLike = (response) => {
+    return response.currentConditions.feelslike;
+}

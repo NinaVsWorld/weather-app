@@ -1,53 +1,65 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 
-    border: 1px dashed black;
+  border: 1px dashed black;
 }
 
 body {
-    height: 100vh;
-    width: 100vw;
-    display: grid;
-    grid-template-rows: 7ch 1fr;
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  grid-template-rows: 7ch 1fr;
 }
 
 .header {
-    grid-row: 1 / 2;
-    background-color: aquamarine;
+  grid-row: 1 / 2;
+  background-color: aquamarine;
 }
 
 .body {
-    display: grid;
-    grid-template-columns: 1fr 40ch;
-    grid-row: 2 / 3;
-    background-color: bisque;
+  display: grid;
+  grid-template-columns: 1fr 40ch;
+  grid-row: 2 / 3;
+  background-color: bisque;
+}
+
+.location {
+  display: flex;
+}
+
+p {
+  height: fit-content;
 }
 
 .current-info {
-    display: grid;
-    grid-template-rows: 10ch minmax(40ch, 2fr) minmax(15ch, 1fr) minmax(35ch, 2fr);
-    grid-column: 1 / 2;
+  display: grid;
+  grid-template-rows: 10ch minmax(40ch, 2fr) minmax(15ch, 1fr) minmax(35ch, 2fr);
+  grid-column: 1 / 2;
 }
 
 .forcast {
-    grid-column: 2 / 3;
-    background-color: paleturquoise;
+  grid-column: 2 / 3;
+  background-color: paleturquoise;
 }
 
 /** day is invisible until cloned **/
 .day {
-    display: none;
+  display: none;
 }
 
-.temperature-section, .extra-info {
-    display: flex;
-    justify-content: center;
+.temperature-section,
+.extra-info {
+  display: flex;
+  justify-content: center;
 }
 
-.temperature-info, .minmax-temp, .uv, .humidity {
-    width: 40%;
-    margin-left: auto;
-    margin-right: auto;
+.temperature-info,
+.minmax-temp,
+.uv,
+.humidity {
+  width: 40%;
+  margin-left: auto;
+  margin-right: auto;
 }

@@ -1,7 +1,7 @@
 export class WeatherObject {
-    constructor(address, currentTemp, maxTemp, 
+    constructor({address, currentTemp, maxTemp, 
         minTemp, uvIndex, condition, 
-        description, humidity, icon) {
+        description, humidity, icon, dateTime} = {}) {
         this.address = address
         this.currentTemp = currentTemp
         this.maxTemp = maxTemp
@@ -11,8 +11,10 @@ export class WeatherObject {
         this.description = description
         this.humidity = humidity
         this.icon = icon
+        // only needed for forcast
+        this.dateTime = dateTime
     }
 }
 
-export let currentWeather;
-export let currentWeatherForcast;
+export let currentWeather
+export let currentWeatherForcast

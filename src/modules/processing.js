@@ -9,28 +9,50 @@ async function getWeather(location) {
     return await response.json()
 }
 
-// this is used to set the current weather object
-export async function loadWeatherData(location) {
+// get all weather data to reduce API calls
+export async function loadAllData(location) {
     try {
         const weatherData = await getWeather(location)
-        return setCurrentWeather(weatherData)
+        const currentWeather = setCurrentWeather(weatherData)
+        const weekForcast = setWeekForcast(weatherData)
+        return {currentWeather, weekForcast}
     } catch (error) {
-        console.error(`Error: ${error.message}`)
+        console.error(`Error returning weather data: `, error)
+        return undefined
     }
 }
 
 const setCurrentWeather = (response) => {
-    const address = getAddress(response)
-    const currentTemp = getTemp(response)
-    const maxTemp = getMaxTemp(response)
-    const minTemp = getMinTemp(response)
-    const uvIndex = getUV(response)
-    const condition = getCurrentCondition(response)
-    const description = getDescription(response)
-    const humidity = getHumidity(response)
-    const icon = getIcon(response)
+    return new WeatherObject({
+        address: getAddress(response),
+        currentTemp: getTemp(response),
+        maxTemp: getMaxTemp(response),
+        minTemp: getMinTemp(response),
+        uvIndex: getUV(response),
+        conditon: getCurrentCondition(response),
+        description: getDescription(response),
+        humidity: getHumidity(response),
+        icon: getIcon(response)
+    })
+}
 
-    return new WeatherObject(address, currentTemp, maxTemp, minTemp, uvIndex, condition, description, humidity, icon)
+// set the array into currentWeatherForcast from weather.js
+const setWeekForcast = (response) => {
+    const days = response.days
+    const upcomingWeather = []
+    for (let i = 1; i < days.length; i++) {
+        let day = days[i]
+        const dayObj = createDay(day)
+        upcomingWeather.push(dayObj)
+    }
+    return upcomingWeather
+}
+
+const createDay = (obj) => {
+    const temp = obj.temp
+    const icon = obj.icon
+    const dateTime = obj.datetime
+    return new WeatherObject({currentTemp: temp, icon: icon, dateTime: dateTime})
 }
 
 const getAddress = (response) => {
@@ -68,5 +90,3 @@ const getHumidity = (response) => {
 const getIcon = (response) => {
     return response.currentConditions.icon
 }
-
-// eventually, make a function that loops thru days to display temp and icon for future days

@@ -1,8 +1,10 @@
-import { loadWeatherData } from "./modules/processing.js";
+import { loadAllData } from "./modules/processing.js";
 
 let location = 'Ho chi minh city'
 
 // sanitise the string
 let sanitisedLocation = encodeURIComponent(location.trim());
-const obj = await loadWeatherData(sanitisedLocation);
-console.log(obj)
+
+const {currentWeather, weekForcast} = await loadAllData(sanitisedLocation)
+console.log(currentWeather)
+console.log(weekForcast)

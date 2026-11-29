@@ -9,3 +9,5 @@ export function saveWeekForcast(forcastArr) {
     let arrString = JSON.stringify(forcastArr)
     localStorage.setItem('forcast', arrString)
 }
+
+// need to rethink this

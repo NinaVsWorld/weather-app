@@ -24,4 +24,37 @@ const populateMaxTemp = (temp) => {
     maxTemp.textContent = `Max: ${temp}`;
 }
 
+const populateFeelsLikeTemp = (temp) => {
+    const feelsLike = document.getElementById("feels-like-temp");
+    feelsLike.textContent = `Feels Like: ${temp}`;
+}
+
+const populateDescription = (des) => {
+    const description = document.getElementById("description-text");
+    description.textContent = des;
+}
+
+const populateUVIndex = (index) => {
+    const uvIndex = document.getElementById("uv-index");
+    const uvLevel = document.getElementById("uv-level");
+    uvIndex.textContent = `UV: ${index}`;
+
+    if (0 <= index && index <= 2) {
+        uvLevel.textContent = "Low";
+    } else if (3 <= index && index <= 5) {
+        uvLevel.textContent = "Moderate";
+    } else if (6 <= index && index <= 7) {
+        uvLevel.textContent = "High";
+    } else if (8 <= index && index <= 10) {
+        uvLevel.textContent = "Very High";
+    } else {
+        uvLevel.textContent = "Extreme";
+    }
+}
+
+const populateHumidity = (humidity) => {
+    const humidityPC = document.getElementById("humidity-pc");
+    humidityPC.textContent = `Humidity: ${humidity}%`;
+}
+
 // master renderUI function

@@ -13,3 +13,6 @@ export class WeatherObject {
         this.icon = icon
     }
 }
+
+export let currentWeather;
+export let currentWeatherForcast;

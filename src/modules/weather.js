@@ -27,9 +27,6 @@ export class WeatherObject {
   }
 }
 
-export let currentWeather;
-export let currentWeatherForcast;
-
 /**
  * savedLocation will be passed into the API call upon opening the app.
  * Saves the latest location before app was closed

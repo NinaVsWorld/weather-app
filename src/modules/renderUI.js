@@ -2,43 +2,44 @@ import { format, parse } from "date-fns";
 
 const cityName = document.getElementById("address");
 
-const populateCityName = (city) => {
-    cityName.textContent = city;
+const populateCityName = (obj) => {
+    cityName.textContent = obj.address;
 }
 
-const populateCurrentTemp = (temp) => {
+const populateCurrentTemp = (obj) => {
     const currentTemp = document.getElementById("temp-value");
-    currentTemp.textContent = temp;
+    currentTemp.textContent = obj.currentTemp;
 }
 
-const populateCondition = (condition) => {
+const populateCondition = (obj) => {
     const currentCondition = document.getElementById("condition");
-    currentCondition.textContent = condition;
+    currentCondition.textContent = obj.condition;
 }
 
-const populateMinTemp = (temp) => {
+const populateMinTemp = (obj) => {
     const minTemp = document.getElementById("mintemp");
-    minTemp.textContent = `Min: ${temp}`;
+    minTemp.textContent = `Min: ${obj.minTemp}`;
 }
 
-const populateMaxTemp = (temp) => {
+const populateMaxTemp = (obj) => {
     const maxTemp = document.getElementById("maxtemp");
-    maxTemp.textContent = `Max: ${temp}`;
+    maxTemp.textContent = `Max: ${obj.maxTemp}`;
 }
 
-const populateFeelsLikeTemp = (temp) => {
+const populateFeelsLikeTemp = (obj) => {
     const feelsLike = document.getElementById("feels-like-temp");
-    feelsLike.textContent = `Feels Like: ${temp}`;
+    feelsLike.textContent = `Feels Like: ${obj.feelsLike}`;
 }
 
-const populateDescription = (des) => {
+const populateDescription = (obj) => {
     const description = document.getElementById("description-text");
-    description.textContent = des;
+    description.textContent = obj.description;
 }
 
-const populateUVIndex = (index) => {
+const populateUVIndex = (obj) => {
     const uvIndex = document.getElementById("uv-index");
     const uvLevel = document.getElementById("uv-level");
+    const index = obj.uvIndex;
     uvIndex.textContent = `UV: ${index}`;
 
     if (0 <= index && index <= 2) {
@@ -54,9 +55,9 @@ const populateUVIndex = (index) => {
     }
 }
 
-const populateHumidity = (humidity) => {
+const populateHumidity = (obj) => {
     const humidityPC = document.getElementById("humidity-pc");
-    humidityPC.textContent = `Humidity: ${humidity}%`;
+    humidityPC.textContent = `Humidity: ${obj.humidity}%`;
 }
 
 const populateDayForecast = (dayObj) => {
@@ -79,3 +80,15 @@ const renderDateTime = (dayObj) => {
 }
 
 // master renderUI function
+// render just the body
+export const renderCurrentWeather = (weatherObj) => {
+    populateCityName(weatherObj);
+    populateCurrentTemp(weatherObj);
+    populateCondition(weatherObj);
+    populateMinTemp(weatherObj);
+    populateMaxTemp(weatherObj);
+    populateFeelsLikeTemp(weatherObj);
+    populateDescription(weatherObj);
+    populateHumidity(weatherObj);
+    populateUVIndex(weatherObj);
+}

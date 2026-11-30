@@ -3,7 +3,7 @@ import { WeatherObject } from "./weather.js";
 // get weather data when given location string
 const getWeather = async (location) => {
   const response = await fetch(
-    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity`,
+    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity,feelslike`,
   );
   if (!response.ok) {
     throw new Error(`Error: ${response.status}`);
@@ -31,7 +31,7 @@ const setCurrentWeather = (response) => {
     maxTemp: getMaxTemp(response),
     minTemp: getMinTemp(response),
     uvIndex: getUV(response),
-    conditon: getCurrentCondition(response),
+    condition: getCurrentCondition(response),
     description: getDescription(response),
     humidity: getHumidity(response),
     icon: getIcon(response),

@@ -82,9 +82,8 @@ const renderDateTime = (dayObj) => {
     return format(parsedDate, 'E');
 }
 
-// master renderUI function
 // render just the body
-export const renderCurrentWeather = (weatherObj) => {
+const renderCurrentWeather = (weatherObj) => {
     populateCityName(weatherObj);
     populateCurrentTemp(weatherObj);
     populateCondition(weatherObj);
@@ -97,10 +96,15 @@ export const renderCurrentWeather = (weatherObj) => {
 }
 
 // loop thru weekForcast and render each day card
-export const renderWeekForcast = (weekForcastArr) => {
+const renderWeekForcast = (weekForcastArr) => {
     weekForcastArr.forEach(day => {
         const dayUI = populateDayForecast(day);
         week.appendChild(dayUI);
     });
 }
+
 // will eventually need a clear screen function
+export const renderUI = (weatherObj, weekForcastArr) => {
+    renderCurrentWeather(weatherObj);
+    renderWeekForcast(weekForcastArr);
+}

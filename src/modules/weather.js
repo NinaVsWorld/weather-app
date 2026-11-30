@@ -10,7 +10,7 @@ export class WeatherObject {
     humidity,
     icon,
     dateTime,
-    feelsLike
+    feelsLike,
   } = {}) {
     this.address = address;
     this.currentTemp = currentTemp;

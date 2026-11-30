@@ -1,6 +1,6 @@
 import "./styles.css";
 import { loadAllData } from "./modules/processing.js";
-import { renderCurrentWeather } from "./modules/renderUI.js";
+import { renderCurrentWeather, renderWeekForcast } from "./modules/renderUI.js";
 
 let location = "Sydney,Australia";
 
@@ -12,3 +12,4 @@ console.log(currentWeather);
 console.log(weekForcast);
 
 renderCurrentWeather(currentWeather);
+renderWeekForcast(weekForcast);

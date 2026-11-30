@@ -1,6 +1,8 @@
 import { format, parse } from "date-fns";
 
 const cityName = document.getElementById("address");
+const week = document.querySelector(".week");
+const templateDayCard = document.querySelector(".day");
 
 const populateCityName = (obj) => {
     cityName.textContent = obj.address;
@@ -61,14 +63,15 @@ const populateHumidity = (obj) => {
 }
 
 const populateDayForecast = (dayObj) => {
-    const original = document.querySelector(".day");
-    const dayCard = original.cloneNode(true);
+    const dayCard = templateDayCard.cloneNode(true);
     const temp = dayCard.querySelector(".day-temp-value");
     const weekDay = dayCard.querySelector(".current-day");
 
+    dayCard.className = "day visible";
+
     weekDay.textContent = renderDateTime(dayObj);
     temp.textContent = dayObj.currentTemp;
-
+    return dayCard;
     // dynamic icon import later
 }
 
@@ -92,3 +95,12 @@ export const renderCurrentWeather = (weatherObj) => {
     populateHumidity(weatherObj);
     populateUVIndex(weatherObj);
 }
+
+// loop thru weekForcast and render each day card
+export const renderWeekForcast = (weekForcastArr) => {
+    weekForcastArr.forEach(day => {
+        const dayUI = populateDayForecast(day);
+        week.appendChild(dayUI);
+    });
+}
+// will eventually need a clear screen function

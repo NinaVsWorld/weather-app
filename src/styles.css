@@ -49,6 +49,10 @@ p {
   display: none;
 }
 
+.visible {
+  display: flex;
+}
+
 .temperature-section,
 .extra-info {
   display: flex;

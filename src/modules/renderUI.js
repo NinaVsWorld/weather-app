@@ -1,3 +1,5 @@
+import { format, parse } from "date-fns";
+
 const cityName = document.getElementById("address");
 
 const populateCityName = (city) => {
@@ -55,6 +57,25 @@ const populateUVIndex = (index) => {
 const populateHumidity = (humidity) => {
     const humidityPC = document.getElementById("humidity-pc");
     humidityPC.textContent = `Humidity: ${humidity}%`;
+}
+
+const populateDayForecast = (dayObj) => {
+    const original = document.querySelector(".day");
+    const dayCard = original.cloneNode(true);
+    const temp = dayCard.querySelector(".day-temp-value");
+    const weekDay = dayCard.querySelector(".current-day");
+
+    weekDay.textContent = renderDateTime(dayObj);
+    temp.textContent = dayObj.currentTemp;
+
+    // dynamic icon import later
+}
+
+// function that returns day string from datetime
+const renderDateTime = (dayObj) => {
+    const dateString = dayObj.dateTime;
+    const parsedDate = parse(dateString, 'yyyy-MM-dd', new Date());
+    return format(parsedDate, 'E');
 }
 
 // master renderUI function

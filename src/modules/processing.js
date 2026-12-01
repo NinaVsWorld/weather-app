@@ -34,7 +34,6 @@ const setCurrentWeather = (response) => {
   });
 };
 
-// set the array into currentWeatherForcast?? from weather.js
 const setWeekForcast = (response) => {
   const days = response.days;
   const upcomingWeather = [];

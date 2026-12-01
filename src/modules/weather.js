@@ -32,7 +32,7 @@ export class WeatherObject {
  * Saves the latest location before app was closed
  **/
 let savedLocation =
-  JSON.parse(localStorage.getItem("savedLocation")) || "Sydney, Australia";
+  localStorage.getItem("savedLocation") || "Sydney, Australia";
 
 export const setSavedLocation = (location) => {
   savedLocation = location;

@@ -1,10 +1,22 @@
 import { loadAllData } from "./processing.js";
-import { clearForcastSection, renderUI } from "./renderUI.js";
+import { clearForcastSection, renderUI, showError } from "./renderUI.js";
 import { getSavedLocation, setSavedLocation } from "./weather.js";
 
 const form = document.querySelector("form");
 const searchBar = document.getElementById("search");
 
+export const onStart = async () => {
+  try {
+    const { currentWeather, weekForcast } = await loadAllData(
+      getSavedLocation().trim(),
+    );
+    renderUI(currentWeather, weekForcast);
+  } catch (error) {
+    showError();
+  }
+};
+
+// the driver
 export const onSubmit = async () => {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -20,7 +32,7 @@ export const onSubmit = async () => {
       clearForcastSection();
       renderUI(currentWeather, weekForcast);
     } catch (error) {
-      // show error popup
+      showError(searchBar.value);
     }
   });
 };

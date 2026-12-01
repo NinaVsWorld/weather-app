@@ -3,6 +3,8 @@ import { format, parse } from "date-fns";
 const cityName = document.getElementById("address");
 const week = document.querySelector(".week");
 const templateDayCard = document.querySelector(".day");
+const errorDialog = document.querySelector("dialog");
+const closeErrorBtn = document.querySelector("dialog button");
 
 const populateCityName = (obj) => {
   cityName.textContent = obj.address;
@@ -109,7 +111,20 @@ export const renderUI = (weatherObj, weekForcastArr) => {
 };
 
 export const clearForcastSection = () => {
-    week.replaceChildren();
-}
+  week.replaceChildren();
+};
 
-// will eventually need a clear screen function
+export const showError = (location) => {
+  const errorMsg = document.querySelector("dialog p");
+
+  if (!location) {
+    errorMsg.textContent = `Cannot load weather data. Please refresh or try again later.`;
+  } else {
+    errorMsg.textContent = `Cannot load weather data for ${location}. Please refresh or try again later.`;
+  }
+
+  errorDialog.showModal();
+  closeErrorBtn.addEventListener("click", () => {
+    errorDialog.close();
+  });
+};

@@ -13,10 +13,10 @@ const getWeather = async (location) => {
 
 // get all weather data to reduce API calls
 export const loadAllData = async (location) => {
-    const weatherData = await getWeather(location);
-    const currentWeather = setCurrentWeather(weatherData);
-    const weekForcast = setWeekForcast(weatherData);
-    return { currentWeather, weekForcast };
+  const weatherData = await getWeather(location);
+  const currentWeather = setCurrentWeather(weatherData);
+  const weekForcast = setWeekForcast(weatherData);
+  return { currentWeather, weekForcast };
 };
 
 const setCurrentWeather = (response) => {

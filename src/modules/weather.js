@@ -35,12 +35,12 @@ let savedLocation =
   JSON.parse(localStorage.getItem("savedLocation")) || "Sydney, Australia";
 
 export const setSavedLocation = (location) => {
-    savedLocation = location;
-}
+  savedLocation = location;
+};
 
 export const getSavedLocation = () => {
-    return savedLocation;
-}
+  return savedLocation;
+};
 
 export const saveLatestLocation = (location) => {
   localStorage.setItem("savedLocation", location);

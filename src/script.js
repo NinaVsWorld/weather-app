@@ -8,7 +8,6 @@ let location = "Sydney,Australia";
 
 // sanitise the string
 
-
 // try the search
 onSubmit();
 /*let sanitisedLocation = encodeURIComponent(getSavedLocation().trim());

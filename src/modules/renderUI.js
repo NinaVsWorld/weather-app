@@ -108,4 +108,8 @@ export const renderUI = (weatherObj, weekForcastArr) => {
   renderWeekForcast(weekForcastArr);
 };
 
+export const clearForcastSection = () => {
+    week.replaceChildren();
+}
+
 // will eventually need a clear screen function

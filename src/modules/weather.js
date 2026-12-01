@@ -31,8 +31,17 @@ export class WeatherObject {
  * savedLocation will be passed into the API call upon opening the app.
  * Saves the latest location before app was closed
  **/
-export let savedLocation =
+let savedLocation =
   JSON.parse(localStorage.getItem("savedLocation")) || "Sydney, Australia";
+
+export const setSavedLocation = (location) => {
+    savedLocation = location;
+}
+
+export const getSavedLocation = () => {
+    return savedLocation;
+}
+
 export const saveLatestLocation = (location) => {
   localStorage.setItem("savedLocation", location);
 };

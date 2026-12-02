@@ -1,15 +1,18 @@
 import { loadAllData } from "./processing.js";
-import { clearForcastSection, renderUI, showError } from "./renderUI.js";
+import { clearForcastSection, renderUI, showError, toggle } from "./renderUI.js";
 import { getSavedLocation, setSavedLocation, saveLatestLocation } from "./weather.js";
 
 const form = document.querySelector("form");
 const searchBar = document.getElementById("search");
 
+let currentWeather;
+let weekForcast;
+
 export const onStart = async () => {
   try {
-    const { currentWeather, weekForcast } = await loadAllData(
+    ({ currentWeather, weekForcast } = await loadAllData(
       getSavedLocation().trim(),
-    );
+    ));
     renderUI(currentWeather, weekForcast);
   } catch (error) {
     showError();
@@ -26,7 +29,7 @@ export const onSubmit = async () => {
       }
       setSavedLocation(searchBar.value);
       const location = getSavedLocation().trim();
-      const { currentWeather, weekForcast } = await loadAllData(location);
+      ({ currentWeather, weekForcast } = await loadAllData(location));
 
       clearForcastSection();
       renderUI(currentWeather, weekForcast);
@@ -36,3 +39,14 @@ export const onSubmit = async () => {
     }
   });
 };
+
+// toggle weather units
+export const toggleUnits = () => {
+    toggle.addEventListener("change", () => {
+        if (!currentWeather) {
+            return;
+        }
+        clearForcastSection();
+        renderUI(currentWeather, weekForcast);
+    });
+}

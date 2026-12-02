@@ -5,14 +5,15 @@ const week = document.querySelector(".week");
 const templateDayCard = document.querySelector(".day");
 const errorDialog = document.querySelector("dialog");
 const closeErrorBtn = document.querySelector("dialog button");
+export const toggle = document.getElementById("toggle");
 
 const populateCityName = (obj) => {
   cityName.textContent = obj.address;
 };
 
-const populateCurrentTemp = (obj) => {
+const populateCurrentTemp = (temp, unit) => {
   const currentTemp = document.getElementById("temp-value");
-  currentTemp.textContent = obj.currentTemp;
+  currentTemp.textContent = `${temp} °${unit}`;
 };
 
 const populateCondition = (obj) => {
@@ -20,19 +21,19 @@ const populateCondition = (obj) => {
   currentCondition.textContent = obj.condition;
 };
 
-const populateMinTemp = (obj) => {
+const populateMinTemp = (temp, unit) => {
   const minTemp = document.getElementById("mintemp");
-  minTemp.textContent = `Min: ${obj.minTemp}`;
+  minTemp.textContent = `Min: ${temp} °${unit}`;
 };
 
-const populateMaxTemp = (obj) => {
+const populateMaxTemp = (temp, unit) => {
   const maxTemp = document.getElementById("maxtemp");
-  maxTemp.textContent = `Max: ${obj.maxTemp}`;
+  maxTemp.textContent = `Max: ${temp} °${unit}`;
 };
 
-const populateFeelsLikeTemp = (obj) => {
+const populateFeelsLikeTemp = (temp, unit) => {
   const feelsLike = document.getElementById("feels-like-temp");
-  feelsLike.textContent = `Feels Like: ${obj.feelsLike}`;
+  feelsLike.textContent = `Feels Like: ${temp} °${unit}`;
 };
 
 const populateDescription = (obj) => {
@@ -70,9 +71,14 @@ const populateDayForecast = (dayObj) => {
   const weekDay = dayCard.querySelector(".current-day");
 
   dayCard.className = "day visible";
-
   weekDay.textContent = renderDateTime(dayObj);
-  temp.textContent = dayObj.currentTemp;
+  
+  if (toggle.checked) {
+    const forcastedTemp = celsiusToFahrenheit(dayObj.currentTemp);
+    temp.textContent = `${forcastedTemp} °F`;
+  } else {
+    temp.textContent = `${dayObj.currentTemp} °C`;
+  }
   return dayCard;
   // dynamic icon import later
 };
@@ -84,17 +90,35 @@ const renderDateTime = (dayObj) => {
   return format(parsedDate, "E");
 };
 
+const celsiusToFahrenheit = (cel) => {
+    return cel * 1.8 + 32;
+}
+
 // render just the body
 const renderCurrentWeather = (weatherObj) => {
   populateCityName(weatherObj);
-  populateCurrentTemp(weatherObj);
   populateCondition(weatherObj);
-  populateMinTemp(weatherObj);
-  populateMaxTemp(weatherObj);
-  populateFeelsLikeTemp(weatherObj);
   populateDescription(weatherObj);
   populateHumidity(weatherObj);
   populateUVIndex(weatherObj);
+
+  if (toggle.checked) {
+    const currentTemp = celsiusToFahrenheit(weatherObj.currentTemp);
+    const minTemp = celsiusToFahrenheit(weatherObj.minTemp);
+    const maxTemp = celsiusToFahrenheit(weatherObj.maxTemp);
+    const feelsLikeTemp = celsiusToFahrenheit(weatherObj.feelsLike);
+    const fah = "F";
+    populateCurrentTemp(currentTemp, fah);
+    populateMinTemp(minTemp, fah);
+    populateMaxTemp(maxTemp, fah);
+    populateFeelsLikeTemp(feelsLikeTemp, fah);
+  } else {
+    const cel = "C";
+    populateCurrentTemp(weatherObj.currentTemp, cel);
+    populateMinTemp(weatherObj.minTemp, cel);
+    populateMaxTemp(weatherObj.maxTemp, cel);
+    populateFeelsLikeTemp(weatherObj.feelsLik, cel);
+  }
 };
 
 // loop thru weekForcast and render each day card

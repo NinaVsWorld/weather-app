@@ -1,5 +1,6 @@
 import "./styles.css";
-import { onStart, onSubmit } from "./modules/controls.js";
+import { onStart, onSubmit, toggleUnits } from "./modules/controls.js";
 
 onStart();
 onSubmit();
+toggleUnits();

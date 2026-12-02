@@ -72,7 +72,7 @@ const populateDayForecast = (dayObj) => {
 
   dayCard.className = "day visible";
   weekDay.textContent = renderDateTime(dayObj);
-  
+
   if (toggle.checked) {
     const forcastedTemp = celsiusToFahrenheit(dayObj.currentTemp);
     temp.textContent = `${forcastedTemp} °F`;
@@ -90,9 +90,10 @@ const renderDateTime = (dayObj) => {
   return format(parsedDate, "E");
 };
 
+// round to 1dp
 const celsiusToFahrenheit = (cel) => {
-    return cel * 1.8 + 32;
-}
+  return Math.round((cel * 1.8 + 32) * 10) / 10;
+};
 
 // render just the body
 const renderCurrentWeather = (weatherObj) => {
@@ -117,7 +118,7 @@ const renderCurrentWeather = (weatherObj) => {
     populateCurrentTemp(weatherObj.currentTemp, cel);
     populateMinTemp(weatherObj.minTemp, cel);
     populateMaxTemp(weatherObj.maxTemp, cel);
-    populateFeelsLikeTemp(weatherObj.feelsLik, cel);
+    populateFeelsLikeTemp(weatherObj.feelsLike, cel);
   }
 };
 

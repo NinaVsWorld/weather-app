@@ -1,6 +1,15 @@
 import { loadAllData } from "./processing.js";
-import { clearForcastSection, renderUI, showError, toggle } from "./renderUI.js";
-import { getSavedLocation, setSavedLocation, saveLatestLocation } from "./weather.js";
+import {
+  clearForcastSection,
+  renderUI,
+  showError,
+  toggle,
+} from "./renderUI.js";
+import {
+  getSavedLocation,
+  setSavedLocation,
+  saveLatestLocation,
+} from "./weather.js";
 
 const form = document.querySelector("form");
 const searchBar = document.getElementById("search");
@@ -42,11 +51,11 @@ export const onSubmit = async () => {
 
 // toggle weather units
 export const toggleUnits = () => {
-    toggle.addEventListener("change", () => {
-        if (!currentWeather) {
-            return;
-        }
-        clearForcastSection();
-        renderUI(currentWeather, weekForcast);
-    });
-}
+  toggle.addEventListener("change", () => {
+    if (!currentWeather) {
+      return;
+    }
+    clearForcastSection();
+    renderUI(currentWeather, weekForcast);
+  });
+};

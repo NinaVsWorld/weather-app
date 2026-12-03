@@ -47,7 +47,10 @@ const setWeekForcast = (response) => {
 };
 
 const setHourlyForcast = (response) => {
-    const hours = response.days[0].hours;
+    const hours1 = response.days[0].hours;
+    const hours2 = response.days[1].hours;
+    // 48hr hourly data
+    const hours = hours1.concat(hours2);
     const upcomingWeather = [];
     for (const hour of hours) {
         const hourObj = createUpcomingTemp(hour);

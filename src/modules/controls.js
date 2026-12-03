@@ -13,11 +13,13 @@ import {
 
 const form = document.querySelector("form");
 const searchBar = document.getElementById("search");
+const loading = document.getElementById("load");
 
 let currentWeather;
 let weekForcast;
 
 export const onStart = async () => {
+    loading.showModal();
   try {
     ({ currentWeather, weekForcast } = await loadAllData(
       getSavedLocation().trim(),
@@ -25,6 +27,8 @@ export const onStart = async () => {
     renderUI(currentWeather, weekForcast);
   } catch (error) {
     showError();
+  } finally {
+    loading.close();
   }
 };
 
@@ -32,6 +36,7 @@ export const onStart = async () => {
 export const onSubmit = async () => {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    loading.showModal();
     try {
       if (!searchBar.value) {
         return;
@@ -45,6 +50,8 @@ export const onSubmit = async () => {
       saveLatestLocation(location);
     } catch (error) {
       showError(searchBar.value);
+    } finally {
+        loading.close();
     }
   });
 };

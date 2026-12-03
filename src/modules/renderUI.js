@@ -65,23 +65,23 @@ const populateHumidity = (obj) => {
   humidityPC.textContent = `Humidity: ${obj.humidity}%`;
 };
 
-const populateDayForecast = (dayObj) => {
-  const dayCard = templateDayCard.cloneNode(true);
-  const temp = dayCard.querySelector(".day-temp-value");
-  const weekDay = dayCard.querySelector(".current-day");
+const populateTimeForcast = (obj, template, renderFunc) => {
+  const card = template.cloneNode(true);
+  const temp = card.querySelector(".time-temp-value");
+  const time = card.querySelector(".current-time");
 
-  dayCard.className = "day visible";
-  weekDay.textContent = renderDateTime(dayObj);
+  card.className = `${template.className} visible`;
+  time.textContent = renderFunc(obj);
 
   if (toggle.checked) {
-    const forcastedTemp = celsiusToFahrenheit(dayObj.currentTemp);
+    const forcastedTemp = celsiusToFahrenheit(obj.currentTemp);
     temp.textContent = `${forcastedTemp} °F`;
   } else {
-    temp.textContent = `${dayObj.currentTemp} °C`;
+    temp.textContent = `${obj.currentTemp} °C`;
   }
-  return dayCard;
+  return card;
   // dynamic icon import later
-};
+}
 
 // function that returns day string from datetime
 const renderDateTime = (dayObj) => {
@@ -89,6 +89,13 @@ const renderDateTime = (dayObj) => {
   const parsedDate = parse(dateString, "yyyy-MM-dd", new Date());
   return format(parsedDate, "E");
 };
+
+// renders the time for hourly forcast (i.e 10AM)
+const renderHour = (hourObj) => {
+    const hourString = hourObj.dateTime;
+    const parsedTime = parse(hourString, "HHmmss", new Date());
+    return format(parsedTime, "h a");
+}
 
 // round to 1dp
 const celsiusToFahrenheit = (cel) => {
@@ -125,7 +132,8 @@ const renderCurrentWeather = (weatherObj) => {
 // loop thru weekForcast and render each day card
 const renderWeekForcast = (weekForcastArr) => {
   weekForcastArr.forEach((day) => {
-    const dayUI = populateDayForecast(day);
+    //const dayUI = populateDayForecast(day);
+    const dayUI = populateTimeForcast(day, templateDayCard, renderDateTime);
     week.appendChild(dayUI);
   });
 };

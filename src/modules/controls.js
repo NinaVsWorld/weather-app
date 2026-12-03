@@ -1,6 +1,7 @@
 import { loadAllData } from "./processing.js";
 import {
   clearForcastSection,
+  clearHourlyForcast,
   renderUI,
   showError,
   toggle,
@@ -25,9 +26,7 @@ export const onStart = async () => {
     ({ currentWeather, weekForcast, hourlyForcast } = await loadAllData(
       getSavedLocation().trim(),
     ));
-    // delete this later
-    console.log(hourlyForcast);
-    renderUI(currentWeather, weekForcast);
+    renderUI(currentWeather, weekForcast, hourlyForcast);
   } catch (error) {
     showError();
   } finally {
@@ -46,10 +45,11 @@ export const onSubmit = async () => {
       }
       setSavedLocation(searchBar.value);
       const location = getSavedLocation().trim();
-      ({ currentWeather, weekForcast } = await loadAllData(location));
+      ({ currentWeather, weekForcast, hourlyForcast } = await loadAllData(location));
 
       clearForcastSection();
-      renderUI(currentWeather, weekForcast);
+      clearHourlyForcast();
+      renderUI(currentWeather, weekForcast, hourlyForcast);
       saveLatestLocation(location);
     } catch (error) {
       showError(searchBar.value);
@@ -66,6 +66,7 @@ export const toggleUnits = () => {
       return;
     }
     clearForcastSection();
-    renderUI(currentWeather, weekForcast);
+    clearHourlyForcast();
+    renderUI(currentWeather, weekForcast, hourlyForcast);
   });
 };

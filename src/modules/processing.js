@@ -32,6 +32,7 @@ const setCurrentWeather = (response) => {
     humidity: getHumidity(response),
     icon: getIcon(response),
     feelsLike: getFeelsLike(response),
+    dateTime : getDateTime(response)
   });
 };
 
@@ -109,3 +110,7 @@ const getIcon = (response) => {
 const getFeelsLike = (response) => {
   return response.currentConditions.feelslike;
 };
+
+const getDateTime = (response) => {
+    return response.currentConditions.datetime;
+}

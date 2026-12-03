@@ -3,6 +3,8 @@ import { format, parse } from "date-fns";
 const cityName = document.getElementById("address");
 const week = document.querySelector(".week");
 const templateDayCard = document.querySelector(".day");
+const hourly = document.querySelector(".hourly");
+const templateHourCard = document.querySelector(".hour-forcast");
 const errorDialog = document.querySelector("dialog");
 const closeErrorBtn = document.querySelector("dialog button");
 export const toggle = document.getElementById("toggle");
@@ -93,7 +95,7 @@ const renderDateTime = (dayObj) => {
 // renders the time for hourly forcast (i.e 10AM)
 const renderHour = (hourObj) => {
     const hourString = hourObj.dateTime;
-    const parsedTime = parse(hourString, "HHmmss", new Date());
+    const parsedTime = parse(hourString, "HH:mm:ss", new Date());
     return format(parsedTime, "h a");
 }
 
@@ -132,20 +134,36 @@ const renderCurrentWeather = (weatherObj) => {
 // loop thru weekForcast and render each day card
 const renderWeekForcast = (weekForcastArr) => {
   weekForcastArr.forEach((day) => {
-    //const dayUI = populateDayForecast(day);
     const dayUI = populateTimeForcast(day, templateDayCard, renderDateTime);
     week.appendChild(dayUI);
   });
 };
 
-export const renderUI = (weatherObj, weekForcastArr) => {
+// loop thru hourlyForcast and render each card whose time is greater than current time
+const renderHourlyForcast = (currentWeather, hourlyForcast) => {
+    const nowTime = currentWeather.dateTime;
+    const currentHour = Number(nowTime.split(":")[0]);
+    const upcomingHours = hourlyForcast.slice(currentHour + 1);
+
+    upcomingHours.forEach(hour => {
+        const hourUI = populateTimeForcast(hour, templateHourCard, renderHour);
+        hourly.appendChild(hourUI);
+    });
+}
+
+export const renderUI = (weatherObj, weekForcastArr, hourlyForcast) => {
   renderCurrentWeather(weatherObj);
   renderWeekForcast(weekForcastArr);
+  renderHourlyForcast(weatherObj, hourlyForcast);
 };
 
 export const clearForcastSection = () => {
   week.replaceChildren();
 };
+
+export const clearHourlyForcast = () => {
+    hourly.replaceChildren();
+}
 
 export const showError = (location) => {
   const errorMsg = document.querySelector("dialog p");

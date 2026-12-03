@@ -20,7 +20,7 @@ body {
 
 .body {
   display: grid;
-  grid-template-columns: 1fr 40ch;
+  grid-template-columns: minmax(0, 1fr) 40ch;
   grid-row: 2 / 3;
   background-color: bisque;
 }
@@ -49,10 +49,6 @@ p {
   display: none;
 }
 
-.visible {
-  display: flex;
-}
-
 .temperature-section,
 .extra-info {
   display: flex;
@@ -72,9 +68,22 @@ p {
   display: none;
 }
 
-.hour {
+.hourly {
+  display: flex;
   width: 100%;
   height: 100px;
-  overflow-x: scroll;
+  overflow-x: auto;
   white-space: nowrap;
+}
+
+.visible {
+  display: flex;
+}
+
+.hour-forcast.visible {
+  flex-shrink: 0;
+}
+
+.hourly, .description, .current-info {
+  min-width: 0;
 }

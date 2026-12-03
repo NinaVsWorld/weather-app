@@ -83,7 +83,7 @@ const populateTimeForcast = (obj, template, renderFunc) => {
   }
   return card;
   // dynamic icon import later
-}
+};
 
 // function that returns day string from datetime
 const renderDateTime = (dayObj) => {
@@ -94,10 +94,10 @@ const renderDateTime = (dayObj) => {
 
 // renders the time for hourly forcast (i.e 10AM)
 const renderHour = (hourObj) => {
-    const hourString = hourObj.dateTime;
-    const parsedTime = parse(hourString, "HH:mm:ss", new Date());
-    return format(parsedTime, "h a");
-}
+  const hourString = hourObj.dateTime;
+  const parsedTime = parse(hourString, "HH:mm:ss", new Date());
+  return format(parsedTime, "h a");
+};
 
 // round to 1dp
 const celsiusToFahrenheit = (cel) => {
@@ -141,15 +141,15 @@ const renderWeekForcast = (weekForcastArr) => {
 
 // loop thru hourlyForcast and render each card whose time is greater than current time
 const renderHourlyForcast = (currentWeather, hourlyForcast) => {
-    const nowTime = currentWeather.dateTime;
-    const currentHour = Number(nowTime.split(":")[0]);
-    const upcomingHours = hourlyForcast.slice(currentHour + 1);
+  const nowTime = currentWeather.dateTime;
+  const currentHour = Number(nowTime.split(":")[0]);
+  const upcomingHours = hourlyForcast.slice(currentHour + 1);
 
-    upcomingHours.forEach(hour => {
-        const hourUI = populateTimeForcast(hour, templateHourCard, renderHour);
-        hourly.appendChild(hourUI);
-    });
-}
+  upcomingHours.forEach((hour) => {
+    const hourUI = populateTimeForcast(hour, templateHourCard, renderHour);
+    hourly.appendChild(hourUI);
+  });
+};
 
 export const renderUI = (weatherObj, weekForcastArr, hourlyForcast) => {
   renderCurrentWeather(weatherObj);
@@ -162,8 +162,8 @@ export const clearForcastSection = () => {
 };
 
 export const clearHourlyForcast = () => {
-    hourly.replaceChildren();
-}
+  hourly.replaceChildren();
+};
 
 export const showError = (location) => {
   const errorMsg = document.querySelector("dialog p");

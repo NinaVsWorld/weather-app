@@ -21,7 +21,7 @@ let weekForcast;
 let hourlyForcast;
 
 export const onStart = async () => {
-    loading.showModal();
+  loading.showModal();
   try {
     ({ currentWeather, weekForcast, hourlyForcast } = await loadAllData(
       getSavedLocation().trim(),
@@ -45,7 +45,8 @@ export const onSubmit = async () => {
       }
       setSavedLocation(searchBar.value);
       const location = getSavedLocation().trim();
-      ({ currentWeather, weekForcast, hourlyForcast } = await loadAllData(location));
+      ({ currentWeather, weekForcast, hourlyForcast } =
+        await loadAllData(location));
 
       clearForcastSection();
       clearHourlyForcast();
@@ -54,7 +55,7 @@ export const onSubmit = async () => {
     } catch (error) {
       showError(searchBar.value);
     } finally {
-        loading.close();
+      loading.close();
     }
   });
 };

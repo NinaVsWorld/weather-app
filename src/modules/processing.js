@@ -32,7 +32,7 @@ const setCurrentWeather = (response) => {
     humidity: getHumidity(response),
     icon: getIcon(response),
     feelsLike: getFeelsLike(response),
-    dateTime : getDateTime(response)
+    dateTime: getDateTime(response),
   });
 };
 
@@ -48,17 +48,17 @@ const setWeekForcast = (response) => {
 };
 
 const setHourlyForcast = (response) => {
-    const hours1 = response.days[0].hours;
-    const hours2 = response.days[1].hours;
-    // 48hr hourly data
-    const hours = hours1.concat(hours2);
-    const upcomingWeather = [];
-    for (const hour of hours) {
-        const hourObj = createUpcomingTemp(hour);
-        upcomingWeather.push(hourObj);
-    }
-    return upcomingWeather;
-}
+  const hours1 = response.days[0].hours;
+  const hours2 = response.days[1].hours;
+  // 48hr hourly data
+  const hours = hours1.concat(hours2);
+  const upcomingWeather = [];
+  for (const hour of hours) {
+    const hourObj = createUpcomingTemp(hour);
+    upcomingWeather.push(hourObj);
+  }
+  return upcomingWeather;
+};
 
 const createUpcomingTemp = (obj) => {
   const temp = obj.temp;
@@ -112,5 +112,5 @@ const getFeelsLike = (response) => {
 };
 
 const getDateTime = (response) => {
-    return response.currentConditions.datetime;
-}
+  return response.currentConditions.datetime;
+};

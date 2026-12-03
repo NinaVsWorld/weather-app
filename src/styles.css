@@ -2,7 +2,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-
   border: 1px dashed black;
 }
 
@@ -84,6 +83,8 @@ p {
   flex-shrink: 0;
 }
 
-.hourly, .description, .current-info {
+.hourly,
+.description,
+.current-info {
   min-width: 0;
 }

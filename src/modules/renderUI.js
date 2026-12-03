@@ -179,3 +179,23 @@ export const showError = (location) => {
     errorDialog.close();
   });
 };
+
+// icon components map
+const iconComponents = {
+    "clear-day": "./icons/clear-day.svg",
+    "clear-night": "./icons/clear-night.svg",
+    "partly-cloudy-day": "./icons/cloudy-day-1.svg",
+    "partly-cloudy-night": "./icons/cloudy-night-1.svg",
+    "cloudy": "./icons/cloudy-original.svg",
+    "rain": "./icons/rainy-6.svg",
+    "snow": "./icons/snowy-6.svg",
+    "fog": "./icons/fog.svg",
+    "wind": "./icons/wind.svg",
+    "snow-showers-day": "./icons/snowy-1.svg",
+    "snow-showers-night:": "./icons/snowy-6.svg",
+    "thunder-rain": "./icons/thunder.svg",
+    "thunder-showers-day": "./icons/thunder.svg",
+    "thunder-showers-night": "./icons/thunder.svg",
+    "showers-day": "./icons/rainy-day-1.svg",
+    "showers-night": "./icons/rainy-night-1.svg"
+}

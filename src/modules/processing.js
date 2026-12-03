@@ -3,7 +3,7 @@ import { WeatherObject } from "./weather.js";
 // get weather data when given location string
 const getWeather = async (location) => {
   const response = await fetch(
-    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity,feelslike`,
+    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&elements=datetime,temp,tempmax,tempmin,uvindex,conditions,description,icon,humidity,feelslike,hours`,
   );
   if (!response.ok) {
     throw new Error(`Error: ${response.status}`);
@@ -16,7 +16,8 @@ export const loadAllData = async (location) => {
   const weatherData = await getWeather(location);
   const currentWeather = setCurrentWeather(weatherData);
   const weekForcast = setWeekForcast(weatherData);
-  return { currentWeather, weekForcast };
+  const hourlyForcast = setHourlyForcast(weatherData);
+  return { currentWeather, weekForcast, hourlyForcast };
 };
 
 const setCurrentWeather = (response) => {
@@ -39,13 +40,23 @@ const setWeekForcast = (response) => {
   const upcomingWeather = [];
   for (let i = 1; i < days.length; i++) {
     let day = days[i];
-    const dayObj = createDay(day);
+    const dayObj = createUpcomingTemp(day);
     upcomingWeather.push(dayObj);
   }
   return upcomingWeather;
 };
 
-const createDay = (obj) => {
+const setHourlyForcast = (response) => {
+    const hours = response.days[0].hours;
+    const upcomingWeather = [];
+    for (const hour of hours) {
+        const hourObj = createUpcomingTemp(hour);
+        upcomingWeather.push(hourObj);
+    }
+    return upcomingWeather;
+}
+
+const createUpcomingTemp = (obj) => {
   const temp = obj.temp;
   const icon = obj.icon;
   const dateTime = obj.datetime;

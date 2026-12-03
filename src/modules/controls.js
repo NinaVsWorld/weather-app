@@ -17,13 +17,16 @@ const loading = document.getElementById("load");
 
 let currentWeather;
 let weekForcast;
+let hourlyForcast;
 
 export const onStart = async () => {
     loading.showModal();
   try {
-    ({ currentWeather, weekForcast } = await loadAllData(
+    ({ currentWeather, weekForcast, hourlyForcast } = await loadAllData(
       getSavedLocation().trim(),
     ));
+    // delete this later
+    console.log(hourlyForcast);
     renderUI(currentWeather, weekForcast);
   } catch (error) {
     showError();

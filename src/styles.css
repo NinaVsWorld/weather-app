@@ -10,18 +10,27 @@ body {
   width: 100vw;
   display: grid;
   grid-template-rows: 7ch 1fr;
+  --body-colour: #F5F4F0;
+  --card-colour: #FAF9F6;
+  --header-colour: #EFECE6;
+  background-color: var(--body-colour);
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
 }
 
 .header {
   grid-row: 1 / 2;
-  background-color: aquamarine;
+  background-color: var(--header-colour);
+  display: flex;
+  height: fit-content;
+  padding: 1em;
 }
 
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 40ch;
   grid-row: 2 / 3;
-  background-color: bisque;
 }
 
 .location {
@@ -34,13 +43,14 @@ p {
 
 .current-info {
   display: grid;
-  grid-template-rows: 10ch minmax(40ch, 2fr) minmax(15ch, 1fr) minmax(35ch, 2fr);
+  grid-template-rows: auto minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  min-height: 0;
   grid-column: 1 / 2;
+  overflow: hidden;
 }
 
 .forcast {
   grid-column: 2 / 3;
-  background-color: paleturquoise;
 }
 
 /** day is invisible until cloned **/
@@ -87,4 +97,18 @@ p {
 .description,
 .current-info {
   min-width: 0;
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.current-info, .forcast  {
+  background-color: var(--card-colour);
 }

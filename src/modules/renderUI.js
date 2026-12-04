@@ -84,7 +84,6 @@ const populateTimeForcast = (obj, template, renderFunc) => {
     temp.textContent = `${obj.currentTemp} °C`;
   }
   return card;
-  // dynamic icon import later
 };
 
 // function that returns day string from datetime

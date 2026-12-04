@@ -83,6 +83,73 @@ button:focus {
   outline: 1.5px solid #8c897e;
 }
 
+/** css code for unit toggle **/
+label {
+  width: 100px;
+  height: 27px;
+  position: relative;
+  display: block;
+  background-color: #ebebeb;
+  border-radius: 20px;
+  box-shadow: inset 0px 5px 15px rgba(0,0,0,0.4), inset 0px -5px 15px rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+label:after {
+  content: "";
+  width: 25px;
+  height: 22px;
+  position: absolute;
+  top: 2.5px;
+  left: 2px;
+  background: linear-gradient(180deg, #ffcc89, #d8860b);
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+#toggle {
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+
+#toggle:checked + label {
+  background: #242424;
+}
+
+#toggle:checked + label:after {
+  left: 98px;
+  transform: translateX(-100%);
+  background: linear-gradient(180deg, #777, #3a3a3a);
+
+}
+
+label:active:after {
+  width: 50px;
+}
+
+label div {
+  position: absolute;
+  width: 25px;
+  z-index: 100;
+}
+
+label div.celsius {
+  left: 3px;
+  transition: 0.3s;
+}
+
+label div.fahrenheit {
+  left: 80px;
+  transition: 0.3s;
+}
+
+#toggle:checked + label div.fahrenheit {
+  color: #ffffff;
+}
+/** end of code for toggle **/
+
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 40ch;

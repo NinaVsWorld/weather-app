@@ -134,16 +134,17 @@ label div {
   z-index: 100;
 }
 
-label div.celsius {
+label div.celsius, label div.fahrenheit {
   top: 9px;
-  left: 12px;
   transition: 0.3s;
 }
 
+label div.celsius {
+  left: 12px;
+}
+
 label div.fahrenheit {
-  top: 9px;
   left: 50px;
-  transition: 0.3s;
 }
 
 #toggle:checked + label div.fahrenheit {

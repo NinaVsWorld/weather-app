@@ -187,33 +187,33 @@ export const showError = (location) => {
 
 // icon components map
 const iconComponents = {
-    "clear-day": () => import("./icons/clear-day.svg"),
-    "clear-night": () => import("./icons/clear-night.svg"),
-    "partly-cloudy-day": () => import("./icons/cloudy-day-1.svg"),
-    "partly-cloudy-night": () => import("./icons/cloudy-night-1.svg"),
-    "cloudy": () => import("./icons/cloudy-original.svg"),
-    "rain": () => import("./icons/rainy-6.svg"),
-    "snow": () => import("./icons/snowy-6.svg"),
-    "fog": () => import("./icons/fog.svg"),
-    "wind": () => import("./icons/wind.svg"),
-    "snow-showers-day": () => import("./icons/snowy-1.svg"),
-    "snow-showers-night:": () => import("./icons/snowy-6.svg"),
-    "thunder-rain": () => import("./icons/thunder.svg"),
-    "thunder-showers-day": () => import("./icons/thunder.svg"),
-    "thunder-showers-night": () => import("./icons/thunder.svg"),
-    "showers-day": () => import("./icons/rainy-1-day.svg"),
-    "showers-night": () => import("./icons/rainy-1-night.svg")
-}
+  "clear-day": () => import("./icons/clear-day.svg"),
+  "clear-night": () => import("./icons/clear-night.svg"),
+  "partly-cloudy-day": () => import("./icons/cloudy-day-1.svg"),
+  "partly-cloudy-night": () => import("./icons/cloudy-night-1.svg"),
+  cloudy: () => import("./icons/cloudy-original.svg"),
+  rain: () => import("./icons/rainy-6.svg"),
+  snow: () => import("./icons/snowy-6.svg"),
+  fog: () => import("./icons/fog.svg"),
+  wind: () => import("./icons/wind.svg"),
+  "snow-showers-day": () => import("./icons/snowy-1.svg"),
+  "snow-showers-night:": () => import("./icons/snowy-6.svg"),
+  "thunder-rain": () => import("./icons/thunder.svg"),
+  "thunder-showers-day": () => import("./icons/thunder.svg"),
+  "thunder-showers-night": () => import("./icons/thunder.svg"),
+  "showers-day": () => import("./icons/rainy-1-day.svg"),
+  "showers-night": () => import("./icons/rainy-1-night.svg"),
+};
 
 const loadImage = async (weatherRecord, container) => {
-    const loader = iconComponents[weatherRecord];
-    if (!loader) return;
+  const loader = iconComponents[weatherRecord];
+  if (!loader) return;
 
-    try {
-        const mod = await loader();
-        const asset = mod.default;
-        container.innerHTML = asset;
-    } catch {
-        console.error(`Failed to load icon ${weatherRecord}`);
-    }
-}
+  try {
+    const mod = await loader();
+    const asset = mod.default;
+    container.innerHTML = asset;
+  } catch {
+    console.error(`Failed to load icon ${weatherRecord}`);
+  }
+};

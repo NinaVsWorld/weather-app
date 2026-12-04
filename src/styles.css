@@ -85,8 +85,8 @@ button:focus {
 
 /** css code for unit toggle **/
 label {
-  width: 100px;
-  height: 27px;
+  width: 80px;
+  height: 37px;
   position: relative;
   display: block;
   background-color: #ebebeb;
@@ -98,8 +98,8 @@ label {
 
 label:after {
   content: "";
-  width: 25px;
-  height: 22px;
+  width: 40px;
+  height: 33px;
   position: absolute;
   top: 2.5px;
   left: 2px;
@@ -119,10 +119,9 @@ label:after {
 }
 
 #toggle:checked + label:after {
-  left: 98px;
+  left: 78px;
   transform: translateX(-100%);
   background: linear-gradient(180deg, #777, #3a3a3a);
-
 }
 
 label:active:after {
@@ -136,12 +135,14 @@ label div {
 }
 
 label div.celsius {
-  left: 3px;
+  top: 9px;
+  left: 12px;
   transition: 0.3s;
 }
 
 label div.fahrenheit {
-  left: 80px;
+  top: 9px;
+  left: 50px;
   transition: 0.3s;
 }
 

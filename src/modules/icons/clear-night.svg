@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
  <style>
   <![CDATA[#ev5kbkxivn92_to {animation: ev5kbkxivn92_to__to 6000ms linear infinite normal forwards}@keyframes ev5kbkxivn92_to__to { 0% {transform: translate(0px,0px)} 11.666667% {transform: translate(-38.029324px,45.321684px)} 25% {transform: translate(0px,0px)} 100% {transform: translate(0px,0px)} }#ev5kbkxivn92_tr {animation: ev5kbkxivn92_tr__tr 6000ms linear infinite normal forwards}@keyframes ev5kbkxivn92_tr__tr { 0% {transform: rotate(0deg)} 11.666667% {transform: rotate(-10deg)} 25% {transform: rotate(0deg)} 100% {transform: rotate(0deg)} }]]>
  </style>

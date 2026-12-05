@@ -184,15 +184,10 @@ p {
   padding-left: 1.5rem;
 }
 
-.temperature-info,
-.minmax-temp {
-  border: var(--border);
-  border-radius: var(--card-border-radius);
-  width: 50%;
-}
-
 .temperature-info {
   display: flex;
+  width: 100%;
+  align-items: center;
 }
 
 .temperature-info .icon {
@@ -204,9 +199,10 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  margin-right: auto;
 }
 
-#temp-value, .minmax-temp {
+#temp-value {
   font-size: 4rem;
 }
 
@@ -224,6 +220,8 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  font-size: var(--title-size);
+  padding-right: 4rem;
 }
 
 .forcast {
@@ -266,7 +264,12 @@ p {
 .extra-info {
   display: flex;
   /*justify-content: center;*/
-  gap: 1rem;
+  border-radius: var(--card-border-radius);
+  border: var(--border);
+}
+
+.temperature-section {
+  margin-bottom: 1rem;
 }
 
 .hour-forcast {

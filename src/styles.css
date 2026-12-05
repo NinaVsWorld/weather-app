@@ -18,6 +18,7 @@ body {
   --border: 1px solid #e2e0d8;
   --header-text: #1c1b18;
   --title-size: 2rem;
+  --card-border-radius: 1rem;
 
   background-color: var(--body-colour);
   font-family: var(--default-font);
@@ -180,17 +181,54 @@ p {
   display: grid;
   grid-template-rows: repeat(4, auto);/*minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);*/
   align-content: start;
+  padding-left: 1.5rem;
 }
 
 .temperature-info,
 .minmax-temp {
   border: var(--border);
+  border-radius: var(--card-border-radius);
+  width: 50%;
+}
+
+.temperature-info {
+  display: flex;
+}
+
+.temperature-info .icon {
+  width: 300px;
+  height: auto;
+}
+
+.temp-des {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#temp-value, .minmax-temp {
+  font-size: 4rem;
+}
+
+#condition {
+  font-size: var(--title-size);
+  margin-bottom: 7px;
+}
+
+#feels-like-temp {
+  font-size: 1.25rem;
+}
+
+.minmax-temp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .forcast {
   grid-column: 2 / 3;
   padding: 1em;
-  
   font-size: 1.5rem;
 }
 
@@ -210,7 +248,7 @@ p {
 
 .forcast-info {
   border: var(--border);
-  border-radius: 1rem;
+  border-radius: var(--card-border-radius);
 }
 
 /** day is invisible until cloned **/
@@ -218,6 +256,7 @@ p {
   display: none;
   align-items: center;
   padding: 0.5em 1.25em;
+  padding-left: 0.75em;
   border-top: var(--border);
   width: 325px;
   height: 100%;
@@ -226,16 +265,8 @@ p {
 .temperature-section,
 .extra-info {
   display: flex;
-  justify-content: center;
-}
-
-.temperature-info,
-.minmax-temp,
-.uv,
-.humidity {
-  width: 40%;
-  margin-left: auto;
-  margin-right: auto;
+  /*justify-content: center;*/
+  gap: 1rem;
 }
 
 .hour-forcast {
@@ -279,13 +310,12 @@ p {
   background-color: var(--card-colour);
 }
 
-.day .icon {
+.current-time {
   margin-right: auto;
-  margin-left: 0.5em;
 }
 
 .location {
-  padding: 1rem;
+  padding: 1rem 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;

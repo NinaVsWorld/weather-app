@@ -160,7 +160,10 @@ label div.celsius {
 
 .body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 40ch;
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  grid-column: 1 / 2;
   grid-row: 2 / 3;
 }
 
@@ -174,9 +177,7 @@ p {
 
 .current-info {
   display: grid;
-  grid-template-rows: auto minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
-  min-height: 0;
-  grid-column: 1 / 2;
+ 
 }
 
 .temperature-info,
@@ -187,11 +188,32 @@ p {
 
 .forcast {
   grid-column: 2 / 3;
+  padding: 1em 1.25em;
+  padding-bottom: 0;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  font-size: 1.5rem;
+}
+
+#forcast-title {
+  font-size: 2rem;
+  padding-bottom: 0.5em;
+}
+
+.forcast-info, .week {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
 }
 
 /** day is invisible until cloned **/
 .day {
   display: none;
+  align-items: center;
+  padding: 0.5em 0;
+  border-top: var(--border);
+  width: 325px;
+  height: 100%;
 }
 
 .temperature-section,
@@ -236,8 +258,8 @@ p {
 }
 
 .icon {
-  width: 64px;
-  height: 64px;
+  width: 80px;
+  height: 80px;
 }
 
 .icon svg {
@@ -248,4 +270,9 @@ p {
 .current-info,
 .forcast {
   background-color: var(--card-colour);
+}
+
+.day .icon {
+  margin-right: auto;
+  margin-left: 0.5em;
 }

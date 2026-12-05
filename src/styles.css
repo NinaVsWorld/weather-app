@@ -181,22 +181,22 @@ p {
 }
 
 .temperature-info,
-.minmax-temp,
-.forcast {
+.minmax-temp {
   border: var(--border);
 }
 
 .forcast {
   grid-column: 2 / 3;
-  padding: 1em 1.25em;
-  padding-bottom: 0;
+  padding: 1em;
   grid-template-rows: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
   font-size: 1.5rem;
 }
 
 #forcast-title {
   font-size: 2rem;
-  padding-bottom: 0.5em;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  padding-left: 1.25rem;
 }
 
 .forcast-info, .week {
@@ -206,11 +206,16 @@ p {
   justify-content: space-evenly;
 }
 
+.forcast-info {
+  border: var(--border);
+  border-radius: 1rem;
+}
+
 /** day is invisible until cloned **/
 .day {
   display: none;
   align-items: center;
-  padding: 0.5em 0;
+  padding: 0.5em 1.25em;
   border-top: var(--border);
   width: 325px;
   height: 100%;

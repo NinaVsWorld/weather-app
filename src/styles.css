@@ -231,6 +231,7 @@ p {
   text-align: left;
 }
 
+/** week forecast **/
 .forcast {
   grid-column: 2 / 3;
   padding: 1em;
@@ -254,6 +255,10 @@ p {
 .forcast-info {
   border: var(--border);
   border-radius: var(--card-border-radius);
+}
+
+.day .current-time {
+  margin-right: auto;
 }
 
 /** day is invisible until cloned **/

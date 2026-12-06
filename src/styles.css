@@ -332,3 +332,7 @@ p {
 #address {
   font-size: var(--title-size);
 }
+/** description / hourly forecast **/
+.description {
+  border: var(--border);
+}

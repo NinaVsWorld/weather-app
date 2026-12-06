@@ -41,7 +41,7 @@ const setWeekForcast = (response) => {
   const upcomingWeather = [];
   for (let i = 1; i < days.length; i++) {
     let day = days[i];
-    const dayObj = createUpcomingTemp(day);
+    const dayObj = createUpcomingTemp(day, day.tempmax);
     upcomingWeather.push(dayObj);
   }
   return upcomingWeather;
@@ -54,14 +54,14 @@ const setHourlyForcast = (response) => {
   const hours = hours1.concat(hours2);
   const upcomingWeather = [];
   for (const hour of hours) {
-    const hourObj = createUpcomingTemp(hour);
+    const hourObj = createUpcomingTemp(hour, hour.temp);
     upcomingWeather.push(hourObj);
   }
   return upcomingWeather;
 };
 
-const createUpcomingTemp = (obj) => {
-  const temp = obj.temp;
+const createUpcomingTemp = (obj, tempType) => {
+  const temp = tempType;
   const icon = obj.icon;
   const dateTime = obj.datetime;
   return new WeatherObject({

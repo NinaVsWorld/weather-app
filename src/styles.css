@@ -19,6 +19,7 @@ body {
   --header-text: #1c1b18;
   --title-size: 2rem;
   --card-border-radius: 1rem;
+  --subtext-font-size: 1.25rem;
 
   background-color: var(--body-colour);
   font-family: var(--default-font);
@@ -212,7 +213,7 @@ p {
 }
 
 #feels-like-temp {
-  font-size: 1.25rem;
+  font-size: var(--subtext-font-size);
 }
 
 .minmax-temp {
@@ -313,10 +314,6 @@ p {
   background-color: var(--card-colour);
 }
 
-.current-time {
-  margin-right: auto;
-}
-
 .location {
   padding: 1rem 0;
   display: flex;
@@ -332,7 +329,29 @@ p {
 #address {
   font-size: var(--title-size);
 }
+
 /** description / hourly forecast **/
 .description {
   border: var(--border);
+  border-radius: var(--card-border-radius);
+}
+
+#description-text {
+  font-size: var(--subtext-font-size);
+  padding: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.hourly {
+  padding: 0 1rem 1rem 1rem;
+  height: auto;
+}
+
+.hour-forcast.visible {
+  font-size: var(--subtext-font-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 0.5rem;
 }

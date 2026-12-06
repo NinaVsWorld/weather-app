@@ -180,7 +180,10 @@ p {
 
 .current-info {
   display: grid;
-  grid-template-rows: repeat(4, auto);/*minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);*/
+  grid-template-rows: repeat(
+    4,
+    auto
+  ); /*minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);*/
   align-content: start;
   padding-left: 1.5rem;
 }
@@ -226,7 +229,8 @@ p {
   padding-right: 4rem;
 }
 
-#maxtemp, #mintemp {
+#maxtemp,
+#mintemp {
   white-space: nowrap;
   text-align: left;
 }
@@ -245,7 +249,8 @@ p {
   padding-left: 1.25rem;
 }
 
-.forcast-info, .week {
+.forcast-info,
+.week {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -275,7 +280,6 @@ p {
 .temperature-section,
 .extra-info {
   display: flex;
-  /*justify-content: center;*/
   border-radius: var(--card-border-radius);
   border: var(--border);
 }

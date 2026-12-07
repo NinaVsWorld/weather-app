@@ -431,15 +431,23 @@ p {
   margin-left: 1rem;
 }
 
-
 /** dialogs **/
 dialog[open] {
   margin: auto;
 }
 
-#load {
+#load[open],
+#error[open] {
   background-color: var(--body-colour);
   border: none;
   padding: 1rem;
   border-radius: 15px;
+}
+
+#error[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
 }

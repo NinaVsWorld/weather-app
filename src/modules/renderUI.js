@@ -5,8 +5,8 @@ const week = document.querySelector(".week");
 const templateDayCard = document.querySelector(".day");
 const hourly = document.querySelector(".hourly");
 const templateHourCard = document.querySelector(".hour-forcast");
-const errorDialog = document.querySelector("dialog");
-const closeErrorBtn = document.querySelector("dialog button");
+const errorDialog = document.getElementById("error");
+const closeErrorBtn = document.querySelector("#error button");
 export const toggle = document.getElementById("toggle");
 
 const populateCityName = (obj) => {
@@ -170,7 +170,7 @@ export const clearHourlyForcast = () => {
 };
 
 export const showError = (location) => {
-  const errorMsg = document.querySelector("dialog p");
+  const errorMsg = document.querySelector(".error-msg");
 
   if (!location) {
     errorMsg.textContent = `Cannot load weather data. Please refresh or try again later.`;

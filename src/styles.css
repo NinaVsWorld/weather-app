@@ -430,3 +430,16 @@ p {
   height: 100px;
   margin-left: 1rem;
 }
+
+
+/** dialogs **/
+dialog[open] {
+  margin: auto;
+}
+
+#load {
+  background-color: var(--body-colour);
+  border: none;
+  padding: 1rem;
+  border-radius: 15px;
+}

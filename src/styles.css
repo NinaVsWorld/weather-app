@@ -23,9 +23,8 @@ body {
 
   background-color: var(--body-colour);
   font-family: var(--default-font);
-  height: 100dvh;
-  min-height: 100dvh;
-  overflow: hidden;
+  height: 100vh;
+  min-height: 100vh;
 }
 
 .header {
@@ -240,6 +239,8 @@ p {
   grid-column: 2 / 3;
   padding: 1em;
   font-size: 1.5rem;
+  min-height: 0;
+  overflow: hidden;
 }
 
 #forcast-title {
@@ -249,12 +250,21 @@ p {
   padding-left: 1.25rem;
 }
 
-.forcast-info,
-.week {
+.forcast-info {
   height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
+  overflow: hidden;
+}
+
+.week {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-colour) var(--card-colour);
 }
 
 .forcast-info {
@@ -274,11 +284,9 @@ p {
   padding-left: 0.75em;
   border-top: var(--border);
   width: 325px;
-  height: 100%;
 }
 
-.temperature-section,
-.extra-info {
+.temperature-section {
   display: flex;
   border-radius: var(--card-border-radius);
   border: var(--border);
@@ -369,4 +377,56 @@ p {
   align-items: center;
   gap: 0.5rem;
   padding: 0 0.5rem 0 0.5rem;
+}
+
+/** extra info **/
+.extra-info {
+  display: flex;
+  font-size: 4rem;
+}
+
+.uv,
+.humidity {
+  width: 50%;
+  height: auto;
+  border: var(--border);
+  border-radius: var(--card-border-radius);
+}
+
+.uv {
+  display: flex;
+  align-items: center;
+  margin-right: 1.25rem;
+}
+
+.uv-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  margin-right: 2rem;
+}
+
+#uv-index,
+#uv-level,
+#humidity-pc {
+  margin-left: 1.25rem;
+}
+
+#uv-level {
+  font-size: var(--title-size);
+}
+
+.humidity {
+  display: flex;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.humidity svg {
+  width: 100px;
+  height: 100px;
+  margin-left: 1rem;
 }
